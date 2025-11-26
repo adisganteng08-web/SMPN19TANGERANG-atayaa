@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Daftar Ekstrakurikuler - SMPN 19 TANGERANG</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#07345f;
+  --yellow:#fff200;
+  --dark-blue:#0a2847;
+}
+body{background:linear-gradient(180deg,#f7f9fb 0%,#fff 100%)}
+
+/* ================================
+       NAVBAR
+================================ */
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:18px 28px;
+border-bottom:1px solid rgba(7,52,95,0.6);
+background:linear-gradient(90deg,var(--blue),#0b4b76);
+position:relative;
+z-index:1000;
+box-shadow:0 4px 15px rgba(0,0,0,0.1);
+animation:headerSlideDown .5s ease-out;
+}
+
+@keyframes headerSlideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+.logo-container{display:flex;align-items:center;gap:14px}
+.logo{width:64px}
+.logo img{width:100%;height:auto}
+.logo-text{font-size:22px;font-weight:800;color:var(--yellow);letter-spacing:1px}
+
+nav ul{display:flex;list-style:none;gap:10px;align-items:center}
+nav button, nav a.nav-link{background:var(--yellow);border:2px solid transparent;padding:10px 16px;font-weight:700;font-size:15px;border-radius:6px;cursor:pointer;transition:.3s cubic-bezier(.2,.9,.2,1);color:var(--blue);text-decoration:none;display:block;box-shadow:0 2px 6px rgba(0,0,0,0.1);position:relative;overflow:hidden}
+nav button::before, nav a.nav-link::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;border-radius:50%;background:rgba(255,255,255,0.3);transform:translate(-50%,-50%);transition:.6s ease}
+nav button:hover::before, nav a.nav-link:hover::before{width:300px;height:300px}
+nav button:hover, nav a.nav-link:hover{border-color:#4a2f8a;background:linear-gradient(135deg,var(--yellow),#ffe680);color:#4a2f8a;box-shadow:0 4px 12px rgba(0,0,0,0.15);transform:translateY(-2px)}
+
+.left-dropdown{position:absolute;top:75px;right:0px;background:var(--blue);color:#fff;min-width:200px;padding:12px;border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,0.25);display:none;z-index:1100;backdrop-filter:blur(10px);background:rgba(7,52,95,0.95);animation:dropdownAppear .3s cubic-bezier(.34,1.56,.64,1)}
+.left-dropdown.show{display:block}
+
+@keyframes dropdownAppear{from{opacity:0;transform:translateY(-10px);backdrop-filter:blur(0px)}to{opacity:1;transform:translateY(0);backdrop-filter:blur(10px)}}
+
+.left-dropdown a{display:block;color:#fff;text-decoration:none;padding:8px 10px;font-weight:600;font-size:14px;transition:.2s cubic-bezier(.2,.9,.2,1);border-radius:3px;margin-bottom:2px;position:relative;overflow:hidden}
+.left-dropdown a::before{content:'';position:absolute;left:0;top:0;height:100%;width:3px;background:var(--yellow);transform:translateX(-3px);transition:.3s ease}
+.left-dropdown a:hover{background:rgba(255,242,0,0.15);padding-left:14px}
+.left-dropdown a:hover::before{transform:translateX(0)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden}
+.hero img{width:100%;height:380px;object-fit:cover;display:block;filter:contrast(1.03) saturate(0.95);animation:heroZoom 1.2s ease-out}
+.hero-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;background:linear-gradient(180deg,rgba(7,52,95,0.35),rgba(7,52,95,0.08))}
+.hero-overlay h1{color:var(--yellow);font-size:40px;letter-spacing:1.2px;text-shadow:0 6px 20px rgba(0,0,0,0.45);margin:0;padding:18px 28px;background:rgba(7,52,95,0.14);border-radius:8px;animation:titleBounce .8s cubic-bezier(.68,.55,.27,1.55) 0.2s backwards}
+
+@keyframes heroZoom{from{transform:scale(1.05);filter:blur(5px)}to{transform:scale(1);filter:blur(0)}}
+@keyframes titleBounce{from{opacity:0;transform:scale(0.8);transform-origin:center}to{opacity:1;transform:scale(1)}}
+
+/* CONTENT */
+.main-content{max-width:1400px;margin:40px auto;padding:0 18px}
+.section-title{font-size:32px;font-weight:700;color:var(--yellow);text-align:center;margin-bottom:40px;text-shadow:2px 2px 4px rgba(7,52,95,0.15);animation:slideDown .8s cubic-bezier(.2,.9,.2,1)}
+
+@keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+/* Grid Ekstrakurikuler */
+.eskul-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:24px}
+.eskul-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,0.08);transition:.3s cubic-bezier(.2,.9,.2,1);cursor:pointer;border:2px solid transparent;opacity:0;animation:fadeUpSlide .6s cubic-bezier(.2,.9,.2,1) forwards;position:relative}
+.eskul-card:nth-child(1){animation-delay:0.05s}
+.eskul-card:nth-child(2){animation-delay:0.1s}
+.eskul-card:nth-child(3){animation-delay:0.15s}
+.eskul-card:nth-child(4){animation-delay:0.2s}
+.eskul-card:nth-child(5){animation-delay:0.25s}
+.eskul-card:nth-child(6){animation-delay:0.3s}
+.eskul-card:nth-child(7){animation-delay:0.35s}
+.eskul-card:nth-child(8){animation-delay:0.4s}
+.eskul-card:nth-child(9){animation-delay:0.45s}
+
+@keyframes fadeUpSlide{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){.eskul-card{animation:none;opacity:1}}
+
+.eskul-card:hover{box-shadow:0 16px 45px rgba(0,0,0,0.2);transform:translateY(-12px);border-color:var(--yellow)}
+.eskul-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#07345f,#fff200,#0b4b76);opacity:0;transition:.3s ease}
+.eskul-card:hover::before{opacity:1}
+
+.eskul-image{width:100%;height:220px;object-fit:cover;display:block;transition:.4s ease;position:relative}
+.eskul-card:hover .eskul-image{filter:brightness(0.9) saturate(1.1);transform:scale(1.05)}
+
+.eskul-info{padding:20px 18px;background:linear-gradient(135deg,rgba(7,52,95,0.03) 0%,rgba(255,242,0,0.02) 100%);text-align:center;position:relative;z-index:2}
+.eskul-name{font-size:18px;font-weight:700;color:var(--blue);margin:0;margin-bottom:12px}
+
+.eskul-instagram{display:inline-flex;align-items:center;justify-content:center}
+.eskul-instagram a{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:.3s cubic-bezier(.2,.9,.2,1);background:linear-gradient(135deg,#962fbf,#d9368f);box-shadow:0 4px 15px rgba(150,47,175,0.3)}
+.eskul-instagram a img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.eskul-instagram a:hover{transform:scale(1.2);box-shadow:0 6px 20px rgba(150,47,175,0.5)}
+.eskul-instagram a:active{transform:scale(0.9)}
+
+/* FOOTER */
+.footer-contact{background:var(--blue);color:white;padding:40px 0;margin-top:60px;position:relative;overflow:hidden}
+.footer-contact::before{content:'';position:absolute;top:-50%;right:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(255,242,0,0.1) 0%,transparent 70%);border-radius:50%;animation:floatingCircle 8s ease-in-out infinite}
+
+@keyframes floatingCircle{0%,100%{transform:translate(0,0);}50%{transform:translate(30px,-30px)}}
+
+.footer-box{width:80%;max-width:500px;margin:auto;border:3px solid #2980b9;padding:25px;border-radius:15px;text-align:center;background:linear-gradient(135deg,rgba(41,128,185,0.15) 0%,rgba(7,52,95,0.08) 100%);box-shadow:0 8px 25px rgba(0,0,0,0.2);transition:.3s cubic-bezier(.2,.9,.2,1);position:relative;z-index:2}
+.footer-box:hover{box-shadow:0 12px 40px rgba(0,0,0,0.3);transform:translateY(-5px);border-color:var(--yellow)}
+.footer-box h2{color:#f6c84d;margin-bottom:18px;font-size:26px;animation:titleSlide .6s cubic-bezier(.2,.9,.2,1)}
+
+@keyframes titleSlide{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+
+.footer-box p{margin:8px 0;font-size:16px}
+
+.footer-socials{margin-top:20px;display:flex;justify-content:center;gap:14px}
+.footer-socials a{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:white;text-decoration:none;transition:.3s cubic-bezier(.2,.9,.2,1);position:relative;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.2)}
+.footer-socials a::before{content:'';position:absolute;inset:0;background:linear-gradient(45deg,rgba(255,255,255,0.3) 0%,transparent 50%);opacity:0;transition:.4s ease;border-radius:50%}
+.footer-socials a:hover::before{opacity:1;transform:translateX(100%)}
+.s-instagram{background:#962fbf}
+.s-youtube{background:#e74c3c}
+.footer-socials a:hover{transform:translateY(-4px);box-shadow:0 6px 20px rgba(0,0,0,0.3)}
+.footer-socials a:active{transform:scale(0.88)}
+.footer-socials a img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo-container">
+<div class="logo"><img src="logo.png" alt="logo"></div>
+<div class="logo-text">SMPN 19 TANGERANG</div>
+</div>
+
+<nav>
+<ul>
+<li><a href="index.html" class="nav-link">BERANDA</a></li>
+<li><a href="visi misi.html" class="nav-link">VISI MISI</a></li>
+<li><button id="tentangKamiBtn">TENTANG KAMI▾</button></li>
+</ul>
+</nav>
+</header>
+
+<div class="left-dropdown">
+<a href="sejarah.html">Sejarah Sekolah</a>
+<a href="Nama Guru.html">Daftar Nama Guru</a>
+<a href="Prestasi.html">Prestasi</a>
+<a href="eskul.html">Daftar Ekstrakulikuler</a>
+</div>
+
+<section class="hero">
+<img src="eskulll.jpg" alt="Daftar Ekstrakurikuler SMPN 19 Tangerang">
+<div class="hero-overlay">
+    <h1>Daftar Ekskul</h1>
+</div>
+</section>
+
+<section class="main-content">
+<h2 class="section-title">Daftar Ekstrakurikuler SMPN 19 TANGERANG</h2>
+
+<div class="eskul-grid">
+  <div class="eskul-card">
+    <img src="basket.jpg" alt="Basket" class="eskul-image">
+    <div class="eskul-info">
+      <h3 class="eskul-name">Basket</h3>
+      <div class="eskul-instagram"><a href="https://www.instagram.com/selastabasketball?igsh=MXNjYjB4ajNoNDd1bQ%3D%3D" target="_blank"><img src="ig.png" alt="Instagram"></a></div>
+    </div>
+  </div>
+
+  <div class="eskul-card">
+    <img src="futsal.jpg" alt="Futsal" class="eskul-image">
+    <div class="eskul-info">
+      <h3 class="eskul-name">Futsal</h3>
+      <div class="eskul-instagram"><a href="https://www.instagram.com/selastafutsall_boys?igsh=Y3Z3ejR6ajltczEy" target="_blank"><img src="ig.png" alt="Instagram"></a></div>
+    </div>
+  </div>
+
+  <div class="eskul-card">
+    <img src="volly.jpg" alt="Volly" class="eskul-image">
+    <div class="eskul-info">
+      <h3 class="eskul-name">Volly</h3>
+      <div class="eskul-instagram"><a href="https://www.instagram.com/vobsta_19?igsh=MTM4bWppZ2E0ZHl1Zg%3D%3D" target="_blank"><img src="ig.png" alt="Instagram"></a></div>
+    </div>
+  </div>
+
+  <div class="eskul-card">
+    <img src="paskibra.jpg" alt="Paskibra" class="eskul-image">
+    <div class="eskul-info">
+      <h3 class="eskul-name">Paskibra</h3>
+      <div class="eskul-instagram"><a href="https://www.instagram.com/selastacompactgroup?igsh=ZGFmNGZ6dHp0NXRn" target="_blank"><img src="ig.png" alt="Instagram"></a></div>
+    </div>
+  </div>
+
+  <div class="eskul-card">
+    <img src="taekwondo.jpg" alt="Taekwondo" class="eskul-image">
+    <div class="eskul-info">
+      <h3 class="eskul-name">Taekwondo</h3>
+      <div class="eskul-instagram"><a href="https://www.instagram.com/ekskul.taekwondo.selasta?igsh=Zjl4ZnV3aG9uZDEz" target="_blank"><img src="ig.png" alt="Instagram"></a></div>
+    </div>
+  </div>
+
+  <div class="eskul-card">
+    <img src="kir.jpg" alt="KIR" class="eskul-image">
+    <div class="eskul-info">
+      <h3 class="eskul-name">KIR</h3>
+      <div class="eskul-instagram"><a href="https://www.instagram.com/kir.selasta?igsh=eGwza2M5cWp2OTh4" target="_blank"><img src="ig.png" alt="Instagram"></a></div>
+    </div>
+  </div>
+
+  <div class="eskul-card">
+    <img src="seni rupa.jpg" alt="Seni Rupa" class="eskul-image">
+    <div class="eskul-info">
+      <h3 class="eskul-name">Seni Rupa</h3>
+      <div class="eskul-instagram"><a href="https://www.instagram.com/senirupa_selasta?igsh=Mng4cGc3NTNuazZw" target="_blank"><img src="ig.png" alt="Instagram"></a></div>
+    </div>
+  </div>
+
+      <div class="eskul-card">
+    <img src="seni tari.jpg" alt="Seni Tari" class="eskul-image">
+    <div class="eskul-info">
+      <h3 class="eskul-name">Seni Tari</h3>
+      <div class="eskul-instagram"><a href="https://www.instagram.com/tari.selasta_?igsh=MWtqOWVzMjcyd3FjeA%3D%3D" target="_blank"><img src="ig.png" alt="Instagram"></a></div>
+    </div>
+  </div>
+
+  <div class="eskul-card">
+    <img src="marawis.jpg" alt="Marawis" class="eskul-image">
+    <div class="eskul-info">
+      <h3 class="eskul-name">Marawis</h3>
+      <div class="eskul-instagram"><a href="https://www.instagram.com/marawissmpn19?igsh=MWlpbXdzdWJlMHdrdQ%3D%3D" target="_blank"><img src="ig.png" alt="Instagram"></a></div>
+    </div>
+  </div>
+
+  <div class="eskul-card">
+    <img src="pramuka.jpg" alt="Pramuka" class="eskul-image">
+    <div class="eskul-info">
+      <h3 class="eskul-name">Pramuka</h3>
+      <div class="eskul-instagram"><a href="https://www.instagram.com/scoutselasta_?igsh=MXB6cXd0cjRoYnN6bw%3D%3D" target="_blank"><img src="ig.png" alt="Instagram"></a></div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<section class="footer-contact">
+<div class="footer-box">
+<h2>HUBUNGI KAMI</h2>
+<p>📧 Email: selastangerang19@gmail.com</p>
+<p>📞 Telepon: (021) 5919016</p>
+<p>📍 Alamat: Jl. Besi Raya Perumnas 2 Tangerang, Kelurahan Cibodas Baru, Kecamatan Cibodas, Kota Tangerang, Banten (Kode Pos 15138)</p>
+
+<div class="footer-socials">
+<a href="https://www.instagram.com/osisselasta" class="s-instagram"><img src="ig.png" alt="Instagram"></a>
+<a href="https://youtube.com/@selastatangerang9274" class="s-youtube"><img src="yt.png" alt="YouTube"></a>
+</div>
+</div>
+</section>
+
+<script>
+const tentangBtn = document.getElementById("tentangKamiBtn");
+const dropdown = document.querySelector(".left-dropdown");
+
+tentangBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  dropdown.classList.toggle("show");
+});
+
+document.addEventListener("click", (e) => {
+  if (!tentangBtn.contains(e.target) && !dropdown.contains(e.target)) {
+    dropdown.classList.remove("show");
+  }
+});
+</script>
+
+</body>
+</html>

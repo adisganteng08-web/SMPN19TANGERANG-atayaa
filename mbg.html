@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SMPN 19 Tangerang</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,#f7f9fb 0%,#fff 100%)}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:#07345f}
+.logo-container{display:flex;align-items:center;gap:14px}
+.logo img{width:64px;height:auto}
+.logo-text{color:#fff200;font-weight:800;font-size:20px}
+nav ul{display:flex;gap:10px;list-style:none;align-items:center}
+nav a, nav button{background:#fff200;color:#07345f;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:700;border:2px solid transparent;cursor:pointer;transition:.3s ease;font-size:15px}
+nav a:hover, nav button:hover{border-color:#4a2f8a;background:#f2eefc;color:#4a2f8a;transform:translateY(-2px)}
+nav li:has(button){position:relative}
+/* DROPDOWN */
+.left-dropdown{position:absolute;top:100%;right:0;background:#07345f;color:#fff;min-width:200px;padding:12px;border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,0.25);display:none;z-index:1000}
+.left-dropdown.show{display:block}
+.left-dropdown a{display:block;color:#fff;text-decoration:none;padding:8px 10px;font-weight:600;font-size:14px;transition:.2s ease;border-radius:3px;margin-bottom:2px;background:#07345f}
+.left-dropdown a:hover{background:rgba(255,255,255,0.1);padding-left:14px}
+.hero{padding:40px 18px;background:linear-gradient(180deg,#eaf6ff,#ffffff);text-align:center}
+.hero h1{color:#07345f;font-size:28px;margin-bottom:8px}
+.hero p{color:#23455a;max-width:920px;margin:0 auto;font-size:16px}
+.container{max-width:1100px;margin:22px auto;padding:0 18px}
+.lead{background:#fff;padding:18px;border-radius:12px;box-shadow:0 8px 26px rgba(7,52,95,0.06);margin-bottom:18px}
+.meta{color:#08314a;font-weight:700;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border-radius:10px;padding:12px;box-shadow:0 8px 22px rgba(7,52,95,0.05)}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:8px;display:block;cursor:pointer}
+.card figcaption{font-size:14px;color:#23455a;margin-top:8px}
+.article{background:#fff;padding:18px;border-radius:10px;box-shadow:0 8px 20px rgba(7,52,95,0.04);margin-bottom:18px}
+.article h2{color:#07345f;margin-bottom:10px}
+.article p{color:#23455a;line-height:1.8;margin-bottom:12px}
+.cta{display:inline-block;padding:10px 14px;background:#07345f;color:#fff;border-radius:8px;text-decoration:none;font-weight:700}
+.gallery-note{font-size:13px;color:#3b5968;margin-bottom:8px}
+.overlay{position:fixed;inset:0;background:rgba(3,8,15,0.75);display:none;align-items:center;justify-content:center;z-index:9999}
+.overlay img{max-width:92%;max-height:92%;border-radius:6px}
+.close-x{position:absolute;top:22px;right:26px;color:#fff;font-size:28px;cursor:pointer}
+footer{background:#07345f;color:#fff;padding:26px;text-align:center;margin-top:28px}
+@media (max-width:700px){.card img{height:120px}}
+/* TITLE SECTION */
+.title-section{max-width:1200px;margin:18px auto;padding:28px 18px;display:flex;justify-content:space-between;align-items:center}
+.accent{width:90px;height:6px;background:#fff200;border-radius:6px;margin-bottom:8px}
+.title-section h1{font-size:42px;color:#07345f}
+/* FOOTER CONTACT US */
+.footer-contact{background:#07345f;color:white;padding:40px 0;margin-top:40px}
+.footer-box{width:80%;max-width:500px;margin:auto;border:3px solid #2980b9;padding:25px;border-radius:15px;text-align:center;background:linear-gradient(135deg,rgba(41,128,185,0.1) 0%,rgba(7,52,95,0.05) 100%);box-shadow:0 8px 25px rgba(0,0,0,0.2);transition:.3s ease}
+.footer-box:hover{box-shadow:0 12px 35px rgba(0,0,0,0.25);transform:translateY(-3px)}
+.footer-box p{margin:8px 0;font-size:16px}
+.footer-socials{margin-top:20px;display:flex;justify-content:center;gap:14px}
+.footer-socials a{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:white;text-decoration:none;transition:.3s cubic-bezier(.2,.9,.2,1);position:relative;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+.s-instagram{background:linear-gradient(135deg,#962fbf,#d9368f)}
+.s-youtube{background:#e74c3c}
+.footer-socials a img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.footer-socials a:hover{transform:scale(1.15) translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,0.25)}
+/* INFO-ADS */
+.info-ads{background:linear-gradient(180deg,#f5f9ff 0%,#eef6ff 100%);padding:20px 0}
+.info-ads .container{max-width:1200px;margin:0 auto;padding:0 18px}
+.ads-track{display:flex;gap:18px;align-items:stretch;animation:scroll-left 28s linear infinite}
+.ads-track:hover{animation-play-state:paused}
+.ads-card{min-width:280px;background:linear-gradient(180deg,#fff,#fbfdff);border-radius:10px;padding:16px;box-shadow:0 8px 20px rgba(11,43,69,0.06);border:1px solid rgba(7,52,95,0.04);display:flex;flex-direction:column;justify-content:space-between}
+.ads-card h4{font-size:16px;color:#07345f;margin:0 0 8px;font-weight:800}
+.ads-card p{font-size:14px;color:#334455;margin:0 0 12px}
+.ads-card a.cta{display:inline-block;padding:8px 12px;background:linear-gradient(90deg,#07345f,#0b4b76);color:#fff;border-radius:8px;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(7,52,95,0.12);transition:transform .18s ease}
+.ads-card a.cta:hover{transform:translateY(-3px)}
+.ads-thumb{width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:12px;display:block}
+@keyframes scroll-left{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@media (max-width:700px){.ads-track{animation:none;overflow:auto;padding-bottom:8px}.ads-card{min-width:220px}}
+/* Ad card styles */
+.ad-card{max-width:980px;margin:18px auto;display:flex;gap:12px;align-items:center;background:#fff;padding:12px;border-radius:10px;box-shadow:0 10px 30px rgba(7,52,95,0.08);position:relative}
+.ad-card img{width:120px;height:80px;object-fit:cover;border-radius:8px;cursor:pointer}
+.ad-card .ad-content{flex:1}
+.ad-card .ad-title{font-weight:800;color:#07345f;margin-bottom:4px}
+.ad-card .ad-text{color:#23455a;font-size:14px}
+.ad-close{position:absolute;top:8px;right:10px;background:transparent;border:none;color:#07345f;font-size:20px;cursor:pointer}
+@media (max-width:700px){.ad-card{flex-direction:column;align-items:flex-start}.ad-card img{width:100%;height:160px}}
+/* TESTIMONI SECTION */
+.testimoni-container{display:flex;gap:30px;align-items:flex-start}
+.testimoni-container img{width:280px;height:auto;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,0.15);transition:.3s ease}
+.testimoni-container img:hover{box-shadow:0 12px 30px rgba(0,0,0,0.25);transform:translateY(-4px)}
+.testimoni-text{flex:1;line-height:1.8;font-size:16px}
+.testimoni-text p{margin-bottom:15px}
+@media (max-width:800px){.testimoni-container{flex-direction:column}.testimoni-container img{width:100%;max-width:350px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-container">
+    <div class="logo"><img src="logo.png" alt="logo"></div>
+    <div class="logo-text">SMPN 19 TANGERANG</div>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">BERANDA</a></li>
+      <li><a href="visi misi.html">VISI MISI</a></li>
+      <li>
+        <button id="tentangKamiBtn">TENTANG KAMI▾</button>
+        <div class="left-dropdown">
+          <a href="sejarah.html">Sejarah Sekolah</a>
+          <a href="Nama Guru.html">Daftar Nama Guru</a>
+          <a href="Prestasi.html">Prestasi</a>
+          <a href="eskul.html">Daftar Ekstrakulikuler</a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Dokumentasi Penerimaan MBG (Makanan Bergizi Gratis)</h1>
+  <p>Dokumentasi kegiatan penerimaan dan distribusi MBG (Makanan Bergizi Gratis) di SMPN 19 Kota Tangerang. Halaman ini berisi artikel, dan foto dokumentasi.</p>
+</section>
+
+<main class="container">
+  <section class="lead">
+    <div class="meta">Program: MBG — Makanan Bergizi Gratis</div>
+    <h3 style="color:#07345f;margin-bottom:6px">Tujuan Program</h3>
+    <p style="color:#23455a;line-height:1.7">Program MBG bertujuan memastikan siswa yang membutuhkan mendapatkan asupan bergizi sebelum pembelajaran sehingga konsentrasi dan kesehatan siswa meningkat. Program ini dikelola oleh sekolah bekerja sama dengan komite sekolah dan pihak donatur setempat.</p>
+  </section>
+
+  <section class="article">
+    <h2>Artikel: Pentingnya MBG di Lingkungan Sekolah</h2>
+    <p>MBG (Makanan Bergizi Gratis) merupakan inisiatif yang mendukung ketahanan pangan dan pendidikan. Saat ini banyak siswa yang datang ke sekolah tanpa sarapan, yang berdampak pada konsentrasi dan prestasi belajar. Dengan pelaksanaan MBG secara berkala, SMPN 19 Tangerang berharap dapat menurunkan angka ketidakhadiran dan meningkatkan fokus belajar anak-anak.</p>
+    <p>Program MBG ini juga menjadi sarana pendidikan gizi bagi siswa, orangtua, dan komunitas sekolah. Kegiatan meliputi pendistribusian makanan sehat, pengarahan singkat mengenai pola makan sehat, serta monitoring kesehatan dasar bagi penerima manfaat.</p>
+    <p>Persyaratan pengambilan MBG biasanya berdasarkan koordinasi dengan komite sekolah. Sekolah berusaha transparan dalam pendataan dan pelaporan penerima program.</p>
+  </section>
+
+  <section class="article" id="galeri">
+    <h2>Galeri Dokumentasi Penerimaan MBG</h2>
+    <div class="grid">
+      <figure class="card">
+        <img src="dokum 1.jpg" alt="Dokumentasi MBG 1">
+      </figure>
+      <figure class="card">
+        <img src="dokum 2.jpeg" alt="Dokumentasi MBG 2">
+      </figure>
+      <figure class="card">
+        <img src="dokum 3.jpeg" alt="Dokumentasi MBG 3">
+      </figure>
+      <figure class="card">
+        <img src="dokum 4.jpeg" alt="Dokumentasi MBG 4">
+      </figure>
+      <figure class="card">
+        <img src="dokum 5.jpeg" alt="Dokumentasi MBG 5">
+      </figure>
+    </div>
+  </section>
+</main>
+
+<div class="overlay" id="overlay" onclick="closeLightbox(event)">
+  <div class="close-x" onclick="closeLightbox(event)">&times;</div>
+  <img id="overlayImg" src="" alt="Preview">
+</div>
+
+<footer>
+
+</footer>
+
+<section class="title-section">
+<div>
+<div class="accent"></div>
+<h1>CONTACT US</h1>
+</div>
+</section>
+</div>
+</div>
+</section>
+
+<section class="footer-contact">
+<div class="footer-box">
+<p>📧 Email: selastangerang19@gmail.com</p>
+<p>📞 Telepon: (021) 5919016</p>
+<p>📍 Alamat: Jl. Besi Raya Perumnas 2 Tangerang, Kelurahan Cibodas Baru, Kecamatan Cibodas, Kota Tangerang, Banten (Kode Pos 15138)</p>
+<div class="footer-socials">
+<a href="https://www.instagram.com/osisselasta" class="s-instagram" title="Kunjungi Instagram Kami" target="_blank" rel="noopener noreferrer"><img src="ig.png" alt="Instagram"></a>
+<a href="https://youtube.com/@selastatangerang9274" class="s-youtube" title="Kunjungi YouTube Kami" target="_blank" rel="noopener noreferrer"><img src="yt.png" alt="YouTube"></a>
+</div>
+</div>
+</section>
+
+<script>
+// Toggle dropdown untuk tombol TENTANG KAMI
+(function(){
+  const btn = document.getElementById('tentangKamiBtn');
+  const dropdown = document.querySelector('.left-dropdown');
+  if(btn && dropdown){
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      dropdown.classList.toggle('show');
+    });
+    document.addEventListener('click', ()=>{
+      dropdown.classList.remove('show');
+    });
+    dropdown.addEventListener('click', (e)=>{
+      e.stopPropagation();
+    });
+  }
+})();
+
+function openLightbox(img){
+  const overlay = document.getElementById('overlay');
+  const overlayImg = document.getElementById('overlayImg');
+  overlayImg.src = img.src;
+  overlay.style.display = 'flex';
+}
+function closeLightbox(e){
+  if(e.target.id === 'overlay' || e.target.classList.contains('close-x')){
+    document.getElementById('overlay').style.display = 'none';
+    document.getElementById('overlayImg').src = '';
+  }
+}
+function closeAd(){
+  const ad = document.getElementById('adCard');
+  if(ad) ad.style.display = 'none';
+}
+// Attach click and error handlers dynamically to avoid large inline SVG strings
+;(function(){
+  const fallbackSvg = function(text, bg){
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="100%" height="100%" fill="${bg||'#e6f2ff'}"/><text x="50%" y="50%" font-size="28" dominant-baseline="middle" text-anchor="middle" fill="#07345f" font-family="Arial, Helvetica, sans-serif">${text}</text></svg>`;
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  };
+
+  const imgs = document.querySelectorAll('.grid .card img, .ad-card img');
+  imgs.forEach(img => {
+    img.addEventListener('click', function(){ openLightbox(this); });
+    img.addEventListener('error', function(){
+      this.onerror = null;
+      this.src = fallbackSvg('Gambar tidak tersedia');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
